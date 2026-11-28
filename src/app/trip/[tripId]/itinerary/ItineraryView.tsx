@@ -447,7 +447,7 @@ const categorySymbols: Record<string, string> = {
                             days[activeDay].activities.filter(isMyActivity).length === 0 && (
                                 <div className="text-center py-16 border-4 border-foreground">
                                     <p className="text-6xl font-black uppercase tracking-tighter text-foreground mb-4">□</p>
-                                    <p className="text-sm font-bold uppercase tracking-widest text-foreground/70">FREE TIME — NO SCHEDULED ACTIVITIES FOR YOU THIS DAY</p>
+                                    <p className="text-sm font-bold uppercase tracking-widest text-foreground/70">FREE TIME: NO SCHEDULED ACTIVITIES FOR YOU THIS DAY</p>
                                 </div>
                             )}
                     </div>
@@ -472,7 +472,7 @@ const categorySymbols: Record<string, string> = {
                             return (
                                 <div className="mb-8 border-4 border-foreground bg-foreground px-5 py-4">
                                     <p className="text-sm font-black uppercase tracking-tighter text-background">
-                                        ! HEADS UP — THIS PLAN MAY EXCEED SOME BUDGETS
+                                        ! HEADS UP: THIS PLAN MAY EXCEED SOME BUDGETS
                                     </p>
                                     <div className="mt-3 space-y-2">
                                         {overBudgetMembers.map(([name, b]) => {

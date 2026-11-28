@@ -318,7 +318,7 @@ export default function NarrationPlayer({
                         {/* Script display */}
                         <div className="flex-1 overflow-y-auto rounded-xl border border-border bg-card-hover p-6">
                             <h3 className="text-xs font-semibold text-muted uppercase tracking-wider mb-3">
-                                📝 Narration Script
+                                Narration Script
                             </h3>
                             <p className="text-sm text-foreground leading-relaxed whitespace-pre-line">
                                 {script}

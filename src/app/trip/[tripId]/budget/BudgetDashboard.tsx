@@ -91,7 +91,7 @@ export default function BudgetDashboard({
         } else if (budgetPercent >= 90) {
             budgetStatus = "close";
             barColor = "bg-amber-500";
-            statusText = `$${(statedBudget - total).toLocaleString()} remaining — cutting it close`;
+            statusText = `$${(statedBudget - total).toLocaleString()} remaining, cutting it close`;
             statusColor = "text-amber-500";
         } else {
             statusText = `$${(statedBudget - total).toLocaleString()} under budget`;
@@ -155,9 +155,9 @@ export default function BudgetDashboard({
                             />
                         </div>
                         <p className={`text-sm font-bold uppercase tracking-widest mt-4 ${statusColor}`}>
-                            {budgetStatus === "over" && "⚠️ "}
+                            {budgetStatus === "over" && "! "}
                             {budgetStatus === "close" && "⏳ "}
-                            {budgetStatus === "under" && "✅ "}
+                            {budgetStatus === "under" && "✓ "}
                             {statusText.toUpperCase()}
                         </p>
                     </div>
@@ -247,7 +247,7 @@ export default function BudgetDashboard({
                 {budgetStatus === "over" && myBudget.savings_tips && (
                     <div className="border-4 border-amber-500 bg-amber-400 p-6 shadow-[8px_8px_0px_0px_rgba(245,158,11,1)]">
                         <h2 className="text-xl font-black uppercase tracking-tighter text-amber-950 flex items-center gap-3 border-b-4 border-amber-950/20 pb-4 mb-4">
-                            💡 TIPS TO SAVE MONEY
+                            TIPS TO SAVE MONEY
                         </h2>
                         <p className="text-sm font-bold uppercase tracking-wide text-amber-950 leading-relaxed">
                             {myBudget.savings_tips}

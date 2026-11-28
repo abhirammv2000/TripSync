@@ -37,19 +37,19 @@ type Phase = "idle" | "speaking" | "listening" | "processing" | "done";
 
 const QUESTIONS = [
     (name: string) =>
-        `Hey${name ? `, ${name}` : ""}! I'm your TripSync assistant. Instead of filling out a form, just tell me about your dream trip and I'll take care of the rest. So first off — what's your budget looking like for this trip?`,
+        `Hey${name ? `, ${name}` : ""}! I'm your TripSync assistant. Instead of filling out a form, just tell me about your dream trip and I'll take care of the rest. So first off, what's your budget looking like for this trip?`,
     () =>
-        `Awesome! Now picture your perfect vacation — are you more of a beach person, city explorer, nature lover, or something else? Feel free to mention multiple things you're into.`,
+        `Awesome! Now picture your perfect vacation. Are you more of a beach person, city explorer, nature lover, or something else? Feel free to mention multiple things you're into.`,
     () =>
         `Got it! Any dietary restrictions I should know about? Vegetarian, gluten-free, allergies, anything like that?`,
     () =>
         `Do you want a chill trip with lots of downtime, a moderately packed schedule, or do you want to see and do as much as possible?`,
     () =>
-        `For places to stay — are you thinking budget-friendly, mid-range comfortable, or go all out luxury?`,
+        `For places to stay, are you thinking budget-friendly, mid-range comfortable, or go all out luxury?`,
     () =>
         `Anything you absolutely must have on this trip? And anything that would be a dealbreaker for you?`,
     () =>
-        `Last thing — is there one thing you absolutely MUST do on this trip? Any final thoughts?`,
+        `Last thing: is there one thing you absolutely MUST do on this trip? Any final thoughts?`,
 ];
 
 export default function VoiceConversation({
@@ -374,7 +374,7 @@ export default function VoiceConversation({
                             {phase === "speaking" && "AI is speaking..."}
                             {phase === "listening" && "Listening to you..."}
                             {phase === "processing" && "Organizing your preferences..."}
-                            {phase === "done" && "✅ Conversation complete!"}
+                            {phase === "done" && "Conversation complete!"}
                             {phase === "idle" && "Starting up..."}
                         </p>
                     </div>

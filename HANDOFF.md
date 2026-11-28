@@ -110,13 +110,7 @@ src/
 - **Stretch:** Flight/Hotel live API integration (currently handled by Gemini Google Grounding).
 
 ## Deployment
-The app is deployed directly (no Docker) on a Vultr VPS (Ubuntu 24.04) at **http://144.202.69.28.nip.io:3000**.
-
-To deploy:
-```bash
-ssh user@144.202.69.28
-cd ~/HackCU-TripAi && git pull origin main && npm run build && pm2 restart tripsync
-```
+The app is deployed directly (no Docker) on a VPS (Ubuntu 24.04) with pm2, and on Vercel. To deploy on the VPS, see the Deploying section of the README.
 
 ## Database Schema
 - **`users`**

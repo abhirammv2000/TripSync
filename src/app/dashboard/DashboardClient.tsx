@@ -69,7 +69,7 @@ export default function DashboardClient({ trips: initialTrips }: DashboardClient
                 alert(data.error || "Failed to delete trip");
             }
         } catch {
-            alert("Network error — please try again");
+            alert("Network error, please try again");
         } finally {
             setDeleting(false);
         }
@@ -120,7 +120,7 @@ export default function DashboardClient({ trips: initialTrips }: DashboardClient
                                 href="/trip/new"
                                 className="mt-6 inline-flex items-center gap-2 rounded-full gradient-bg px-8 py-3 text-base font-semibold text-white shadow-md transition-all hover:shadow-lg hover:scale-105 active:scale-95"
                             >
-                                Plan Your First Trip 🚀
+                                Plan Your First Trip
                             </Link>
                         </div>
                     ) : (
@@ -159,7 +159,7 @@ export default function DashboardClient({ trips: initialTrips }: DashboardClient
                                                     </span>
                                                     {trip.is_leader && (
                                                         <span className="inline-flex items-center rounded-full bg-indigo-50 border border-indigo-200 px-2.5 py-0.5 text-xs font-medium text-indigo-700 dark:bg-indigo-950/30 dark:text-indigo-300 dark:border-indigo-500/40">
-                                                            👑 Leader
+                                                            Leader
                                                         </span>
                                                     )}
                                                 </div>
@@ -235,7 +235,7 @@ export default function DashboardClient({ trips: initialTrips }: DashboardClient
                                                     <div>
                                                         {trip.start_date && trip.end_date && (
                                                             <p className="text-xs text-muted">
-                                                                🗓️ {formatDate(trip.start_date)} — {formatDate(trip.end_date)}
+                                                                🗓️ {formatDate(trip.start_date)} to {formatDate(trip.end_date)}
                                                             </p>
                                                         )}
                                                         {trip.my_estimated_cost != null && (
@@ -276,7 +276,7 @@ export default function DashboardClient({ trips: initialTrips }: DashboardClient
                                                 </div>
                                                 {trip.submitted_count === trip.member_count && trip.member_count > 0 && (
                                                     <p className="text-xs text-emerald-600 dark:text-emerald-400 mt-1.5 font-medium">
-                                                        ✅ Everyone&apos;s in — ready to plan!
+                                                        Everyone&apos;s in, ready to plan!
                                                     </p>
                                                 )}
                                             </div>

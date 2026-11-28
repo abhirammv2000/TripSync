@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "TripSync — AI-Powered Group Trip Planner",
+  title: "TripSync: group trip planner",
   description:
     "Plan trips your whole crew will love. TripSync uses AI to collect preferences, find the perfect destination, and generate smart itineraries for your group.",
 };
