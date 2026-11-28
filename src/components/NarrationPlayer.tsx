@@ -135,7 +135,7 @@ export default function NarrationPlayer({
                     }
                 }, 100);
             }).catch(() => {
-                // Autoplay blocked — user can click play
+                // Autoplay was blocked, so the user has to press play
                 setAudioReady(true);
             });
         };
@@ -244,7 +244,7 @@ export default function NarrationPlayer({
                     </div>
                 )}
 
-                {/* Script loaded — show player */}
+                {/* Script loaded: show the player */}
                 {!scriptLoading && !error && script && (
                     <>
                         {/* Audio player or loading indicator */}

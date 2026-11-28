@@ -187,7 +187,7 @@ export default function LocationsClient({
                     </p>
                 </div>
 
-                {/* Idle state — trigger analysis */}
+                {/* Idle state: start the analysis */}
                 {phase === "idle" && (
                     <div className="mt-16 text-center">
                         <div className="mx-auto mb-10 flex h-24 w-24 items-center justify-center border-4 border-foreground bg-foreground text-5xl text-background">

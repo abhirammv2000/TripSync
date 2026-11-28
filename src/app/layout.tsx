@@ -28,7 +28,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        {/* Inline script to set theme before React hydrates — prevents flash */}
+        {/* Set the theme before React hydrates so the page does not flash */}
         <script
           dangerouslySetInnerHTML={{
             __html: `

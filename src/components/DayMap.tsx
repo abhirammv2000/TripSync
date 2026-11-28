@@ -142,7 +142,7 @@ export default function DayMap({ stops, highlightedIndex }: DayMapProps) {
                     />
                 )}
 
-                {/* Route polyline — single thick black line */}
+                {/* Route polyline, one thick black line */}
                 <Polyline
                     positions={routePoints}
                     pathOptions={{ color: "black", weight: 4, opacity: 1 }}

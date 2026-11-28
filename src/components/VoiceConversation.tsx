@@ -276,7 +276,7 @@ export default function VoiceConversation({
                 const nextQuestion = QUESTIONS[nextIdx]("");
                 speakAndListen(nextQuestion, nextIdx);
             } else {
-                // All questions done — extract preferences
+                // All questions answered, so extract the preferences
                 extractPreferences();
             }
         },
@@ -448,7 +448,7 @@ export default function VoiceConversation({
                         </div>
                     </div>
 
-                    {/* Live transcript — pinned at bottom above error bar */}
+                    {/* Live transcript, pinned to the bottom above the error bar */}
                     {phase === "listening" && liveTranscript && (
                         <div className="shrink-0 px-6 pb-4">
                             <div className="mx-auto max-w-lg rounded-xl bg-white/5 border border-white/10 px-4 py-3 text-sm text-white/80">

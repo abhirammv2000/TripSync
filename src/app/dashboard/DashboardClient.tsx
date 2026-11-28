@@ -165,7 +165,7 @@ export default function DashboardClient({ trips: initialTrips }: DashboardClient
                                                 </div>
                                             </div>
                                             <div className="flex items-center gap-2">
-                                                {/* Delete button — leader only */}
+                                                {/* Delete button, leader only */}
                                                 {trip.is_leader && (
                                                     <button
                                                         onClick={(e) => {
