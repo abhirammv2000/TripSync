@@ -1,9 +1,9 @@
-# TripSync — Project Handoff
+# TripSync handoff notes
 
-Welcome to the TripSync project! This document serves as a comprehensive reference guide to get you up to speed quickly on the architecture, current state, and future roadmap of the application.
+Notes for whoever picks the project up next: how it is laid out, what works, what is broken and what is left.
 
 ## Project Overview
-TripSync is an AI-powered group travel planning application that takes the headache out of coordinating trips with friends. It collects individual preferences (vacation vibes, budget, dietary restrictions, dealbreakers) either via a web form or a conversational voice assistant. Using Gemini AI, it synthesizes the group's preferences into an optimal destination recommendation and generates a detailed, conflict-free, budget-aware day-by-day itinerary. It also features ElevenLabs text-to-speech to narrate the final itinerary to the group.
+TripSync plans one trip for a group. Each member enters their preferences (vibes, budget, dietary needs, dealbreakers) in a form or by talking to a voice assistant. Gemini combines them into a group profile, scores destinations against it and writes a day by day itinerary that is checked against each person's budget. ElevenLabs can read the itinerary out loud.
 
 ## Tech Stack
 - **Framework:** Next.js 16.1.6 (App Router)
@@ -87,18 +87,18 @@ src/
 - AI Itinerary Narration (Gemini scripts a radio segment, ElevenLabs speaks it)
 
 ## What's Working
-- ✅ All AI functions (JSON extraction, synthesis, location scoring, itinerary creation)
-- ✅ Budget validation (locations over budget are blocked, individual overages are flagged)
-- ✅ The Voice Assistant (mic connects, AI responds, UI auto-scrolls, data populates form)
-- ✅ Itinerary Narration (Script generates, audio plays, pause/play/seek works)
-- ✅ Dark mode / Light mode switching across all components
+- The AI steps: JSON extraction, synthesis, location scoring and itinerary creation
+- Budget checks: destinations over budget are dropped and individual overages are flagged
+- The voice assistant: the mic connects, the assistant answers, the view scrolls and the answers fill the form
+- Itinerary narration: the script is generated, audio plays, and pause, play and seek work
+- Dark and light mode across all components
 
 ## Known Issues
 - **Stale Closures in Voice:** `VoiceConversation.tsx` uses `[]` dependency arrays in some `useCallback` hooks (`speakAndListen`, `handleUserResponse`). If dynamic state is added to these later, it could cause stale closure bugs.
 - **Double TTS Call in Narration:** `narrate/route.ts` requests TTS from ElevenLabs, but if it fails silently (returning `audioUrl: null`), `NarrationPlayer.tsx` immediately fires a second retry fetch to `/api/voice/tts`.
-- **AudioContext Reuse:** `VoiceOrb.tsx` does not disconnect the `AudioContext` from the source node when a track ends. This might prevent the visualizer from working on subsequent questions if the `audioElement` reference fundamentally changes.
+- **AudioContext Reuse:** `VoiceOrb.tsx` does not disconnect the `AudioContext` from the source node when a track ends. This might prevent the visualizer from working on subsequent questions if the `audioElement` reference changes.
 - **Supabase Placeholder Keys:** `server.ts` falls back to "placeholder-key" if env vars are missing, which can cause opaque connection errors locally if `.env.local` is misconfigured.
-- **Current Voice Status:** Audio is playing correctly, microphone correctly captures speech, and the 2-second silence auto-stop works exactly as expected. The scrolling physics in the voice modal are confirmed fixed.
+- **Current Voice Status:** Audio plays, the microphone captures speech and the 2-second silence auto-stop works. Scrolling in the voice modal is fixed.
 
 ## What's Left to Build
 ### Phase 4
@@ -110,13 +110,7 @@ src/
 - **Stretch:** Flight/Hotel live API integration (currently handled by Gemini Google Grounding).
 
 ## Deployment
-The app is deployed directly (no Docker) on a Vultr VPS (Ubuntu 24.04) at **http://144.202.69.28.nip.io:3000**.
-
-To deploy:
-```bash
-ssh user@144.202.69.28
-cd ~/HackCU-TripAi && git pull origin main && npm run build && pm2 restart tripsync
-```
+The app is deployed directly (no Docker) on a VPS (Ubuntu 24.04) with pm2, and on Vercel. To deploy on the VPS, see the Deploying section of the README.
 
 ## Database Schema
 - **`users`**
@@ -166,11 +160,6 @@ ELEVENLABS_VOICE_ID=21m00Tcm4TlvDq8ikWAM # Optional (Rachel is default)
 4. `npm run dev`
 5. Open `http://localhost:3000`
 
-## Git Workflow Rule
-**CRITICAL MUST-FOLLOW RULES FOR AI:**
-1. **Always ask before pushing to GitHub.**
-2. **Always ask the user for the commit message** before running `git commit`. Do not auto-generate generic commit messages.
-
 ## Design System
 - **Colors:** Deep espresso/charcoal background (`#0c0a09`) with emerald greens (`#10b981`), warm ambers (`#f59e0b`), and primary blues (`bg-primary`).
 - **Fonts:** Modern sans-serif stack (system defaults + Inter if provided by Next.js).
@@ -183,12 +172,12 @@ ELEVENLABS_VOICE_ID=21m00Tcm4TlvDq8ikWAM # Optional (Rachel is default)
 - **Synthesis:** Analyzes individual preferences to find common ground, calculate budget overlaps (finding the tightest constraint), and highlight conflicts.
 - **Location Scoring:** Maps the synthesis against `destinations.ts` (hardcoded catalog) and returns the top 4 locations. Validates that the estimated cost does not exceed the tightest budget constraint.
 - **Itinerary Generation:** Hard constraints applied to budget limits. Uses Google Grounding (Search tool enabled) to verify that hotels, flights, and restaurants actually exist. Strict JSON schema extraction logic strips out markdown fences.
-- **Voice Extraction:** Highly tolerant NLP prompt designed to extract structured arrays/ints from casual speech ("I'm vegetarian but I eat fish" -> `["pescatarian"]`).
-- **Voice Narration:** Translates a JSON itinerary into an enthusiastic, 2-minute "radio-style" script specifically structured for TTS readability.
+- **Voice Extraction:** A prompt that turns casual speech into structured fields ("I'm vegetarian but I eat fish" -> `["pescatarian"]`).
+- **Voice Narration:** Turns the JSON itinerary into a 2-minute radio-style script written to be read aloud by TTS.
 
 ## ElevenLabs Setup
-- **API Endpoint:** Uses `/v1/text-to-speech/{voice_id}/stream` to instantly pipe audio back to the browser.
-- **Voice Setup:** Uses "Rachel" (`21m00Tcm4TlvDq8ikWAM`) by default. Settings are strictly configured (stability: 0.5, similarity_boost: 0.75).
+- **API Endpoint:** Uses `/v1/text-to-speech/{voice_id}/stream` to stream audio back to the browser.
+- **Voice Setup:** Uses "Rachel" (`21m00Tcm4TlvDq8ikWAM`) by default. Settings: stability 0.5, similarity_boost 0.75.
 - **Fallback:** If ElevenLabs fails (API key issue, quota limit), the backend returns a 500/failed response, and the frontend automatically catches this and falls back to the native browser window `speechSynthesis` API.
 
 ## Test Data

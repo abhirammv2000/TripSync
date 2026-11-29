@@ -99,7 +99,7 @@ export async function POST(request: Request) {
         if (!ttsResponse.ok) {
             const errorText = await ttsResponse.text();
             console.error("ElevenLabs narration error:", errorText);
-            // Return script only — no audio
+            // Return the script only, no audio
             return NextResponse.json({ script, audioUrl: null });
         }
 

@@ -192,7 +192,7 @@ export default function VoiceOrb({ phase, audioElement }: VoiceOrbProps) {
             ctx.stroke();
 
         } else {
-            // Idle — subtle breathing
+            // Idle: a slow breathing pulse
             const breathe = Math.sin(t * 1.5) * 0.05 + 1;
             const coreRadius = 25 * breathe;
             const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, coreRadius);

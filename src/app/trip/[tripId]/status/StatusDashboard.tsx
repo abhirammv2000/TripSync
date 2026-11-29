@@ -288,7 +288,7 @@ export default function StatusDashboard({
                     </div>
                 )}
 
-                {/* All submitted — Generate Plan */}
+                {/* Everyone has submitted: show Generate Plan */}
                 {allSubmitted && (
                     <div className="mt-8 border-4 border-foreground bg-background p-6 text-center animate-fade-in">
                         <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center border-4 border-foreground bg-foreground text-background text-3xl font-black">

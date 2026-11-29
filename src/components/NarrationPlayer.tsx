@@ -135,7 +135,7 @@ export default function NarrationPlayer({
                     }
                 }, 100);
             }).catch(() => {
-                // Autoplay blocked — user can click play
+                // Autoplay was blocked, so the user has to press play
                 setAudioReady(true);
             });
         };
@@ -244,7 +244,7 @@ export default function NarrationPlayer({
                     </div>
                 )}
 
-                {/* Script loaded — show player */}
+                {/* Script loaded: show the player */}
                 {!scriptLoading && !error && script && (
                     <>
                         {/* Audio player or loading indicator */}
@@ -318,7 +318,7 @@ export default function NarrationPlayer({
                         {/* Script display */}
                         <div className="flex-1 overflow-y-auto rounded-xl border border-border bg-card-hover p-6">
                             <h3 className="text-xs font-semibold text-muted uppercase tracking-wider mb-3">
-                                📝 Narration Script
+                                Narration Script
                             </h3>
                             <p className="text-sm text-foreground leading-relaxed whitespace-pre-line">
                                 {script}

@@ -201,11 +201,11 @@ export default function PreferenceForm({
                         </h1>
                         <p className="mt-4 text-sm font-bold uppercase tracking-widest text-foreground/70 max-w-md mx-auto">
                             LET'S FIGURE OUT YOUR DREAM TRIP. THIS TAKES ABOUT 2 MINUTES
-                            — JUST TELL US WHAT YOU LOVE.
+                            JUST TELL US WHAT YOU LOVE.
                         </p>
                         {alreadySubmitted && (
                             <div className="mt-6 border-4 border-foreground bg-background px-4 py-3 text-sm font-bold uppercase tracking-widest text-foreground">
-                                ✎ YOU ALREADY SUBMITTED — EDITING PREFERENCES
+                                ✎ YOU ALREADY SUBMITTED. EDITING PREFERENCES
                             </div>
                         )}
 
@@ -219,7 +219,7 @@ export default function PreferenceForm({
                             </div>
                             <div className="min-w-0">
                                 <div className="font-black text-xl sm:text-2xl uppercase tracking-tighter group-hover:text-background truncate">PREFER TO TALK?</div>
-                                <div className="text-[10px] sm:text-xs font-bold uppercase tracking-widest text-foreground/70 group-hover:text-background/80 mt-1 line-clamp-2">TELL OUR AI ABOUT YOUR IDEAL TRIP — WE'LL FILL THE FORM FOR YOU</div>
+                                <div className="text-[10px] sm:text-xs font-bold uppercase tracking-widest text-foreground/70 group-hover:text-background/80 mt-1 line-clamp-2">TELL OUR AI ABOUT YOUR IDEAL TRIP AND WE'LL FILL THE FORM FOR YOU</div>
                             </div>
                         </button>
 
@@ -241,7 +241,7 @@ export default function PreferenceForm({
                 {/* Voice captured banner */}
                 {voiceCaptured && step === steps.length - 1 && (
                     <div className="mb-4 rounded-xl border border-emerald-300 bg-emerald-50 px-4 py-3 text-sm text-emerald-700 animate-fade-in">
-                        🎙️ Here&apos;s what I captured from our chat — review and submit when you&apos;re ready!
+                        Here&apos;s what I captured from our chat. Review it and submit when you&apos;re ready.
                     </div>
                 )}
 
@@ -338,7 +338,7 @@ export default function PreferenceForm({
                                 〰 DIETARY NEEDS
                             </h2>
                             <p className="mt-2 text-sm font-bold uppercase tracking-widest text-foreground/70">
-                                SELECT ANY RESTRICTIONS — WE'LL MAKE SURE RESTAURANTS ACCOMMODATE YOU
+                                SELECT ANY RESTRICTIONS AND WE'LL PICK RESTAURANTS THAT ACCOMMODATE YOU
                             </p>
                         </div>
 
@@ -389,7 +389,7 @@ export default function PreferenceForm({
                     <div className="animate-fade-in space-y-8">
                         <div className="text-center border-b-4 border-foreground pb-6">
                             <h2 className="text-3xl font-black uppercase tracking-tighter text-foreground">
-                                🏃 ACTIVITY STYLE
+                                ACTIVITY STYLE
                             </h2>
                             <p className="mt-2 text-sm font-bold uppercase tracking-widest text-foreground/70">
                                 HOW PACKED DO YOU WANT EACH DAY?
@@ -456,7 +456,7 @@ export default function PreferenceForm({
                         {/* Must-haves */}
                         <div>
                             <label className="block text-sm font-black uppercase tracking-widest text-foreground mb-4">
-                                MUST-HAVES ✅
+                                MUST-HAVES
                             </label>
                             <div className="flex flex-wrap gap-4">
                                 {mustHaveOptions.map((option) => (
@@ -479,7 +479,7 @@ export default function PreferenceForm({
                         {/* Dealbreakers */}
                         <div>
                             <label className="block text-sm font-black uppercase tracking-widest text-foreground mb-4">
-                                DEALBREAKERS 🚫
+                                DEALBREAKERS
                             </label>
                             <div className="flex flex-wrap gap-4">
                                 {dealbreakerOptions.map((option) => (
@@ -508,7 +508,7 @@ export default function PreferenceForm({
                     <div className="animate-fade-in space-y-8">
                         <div className="text-center border-b-4 border-foreground pb-6">
                             <h2 className="text-3xl font-black uppercase tracking-tighter text-foreground">
-                                💬 ANYTHING ELSE?
+                                ANYTHING ELSE?
                             </h2>
                             <p className="mt-2 text-sm font-bold uppercase tracking-widest text-foreground/70">
                                 LAST STEP! SHARE ANYTHING THE GROUP SHOULD KNOW.
@@ -531,7 +531,7 @@ export default function PreferenceForm({
                         {/* Summary preview */}
                         <div className="border-4 border-foreground bg-background p-6">
                             <h3 className="text-xl font-black uppercase tracking-tighter text-foreground mb-6 border-b-4 border-foreground pb-4">
-                                📋 YOUR PREFERENCE SUMMARY
+                                YOUR PREFERENCE SUMMARY
                             </h3>
                             <div className="space-y-4 text-sm font-bold uppercase tracking-widest">
                                 <div className="flex justify-between items-center border-b-2 border-foreground/10 pb-2">

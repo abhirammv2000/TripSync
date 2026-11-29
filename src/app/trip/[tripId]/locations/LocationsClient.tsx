@@ -24,11 +24,11 @@ interface LocationsClientProps {
 }
 
 const loadingMessages = [
-    "🔍 Analyzing your group's preferences...",
-    "🧠 Synthesizing vibes, budgets, and dietary needs...",
-    "🗺️ Scoring 20 destinations against your group profile...",
-    "✨ Finding the perfect matches...",
-    "📊 Ranking destinations by group fit...",
+    "Reading your group's preferences...",
+    "Combining vibes, budgets and dietary needs...",
+    "Scoring 20 destinations against your group profile...",
+    "Dropping destinations over anyone's budget...",
+    "Ranking destinations by group fit...",
 ];
 
 export default function LocationsClient({
@@ -187,7 +187,7 @@ export default function LocationsClient({
                     </p>
                 </div>
 
-                {/* Idle state — trigger analysis */}
+                {/* Idle state: start the analysis */}
                 {phase === "idle" && (
                     <div className="mt-16 text-center">
                         <div className="mx-auto mb-10 flex h-24 w-24 items-center justify-center border-4 border-foreground bg-foreground text-5xl text-background">
@@ -332,7 +332,7 @@ export default function LocationsClient({
                                                     <div className="space-y-2">
                                                         {rec.pros.map((pro, i) => (
                                                             <p key={i} className="text-xs font-bold uppercase tracking-widest text-foreground/80">
-                                                                — {pro}
+                                                                + {pro}
                                                             </p>
                                                         ))}
                                                     </div>
@@ -344,7 +344,7 @@ export default function LocationsClient({
                                                     <div className="space-y-2">
                                                         {rec.cons.map((con, i) => (
                                                             <p key={i} className="text-xs font-bold uppercase tracking-widest text-background/80">
-                                                                — {con}
+                                                                - {con}
                                                             </p>
                                                         ))}
                                                     </div>
